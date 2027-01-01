@@ -2,8 +2,8 @@
 // extension. OpenCode imports this folder directly, with nothing installed
 // beside it, so the file has no dependencies.
 
-export const PROVIDER_ID = 'routerplus';
-export const PROVIDER_NAME = 'RouterPlus';
+export const PROVIDER_ID = 'routerplus-pass';
+export const PROVIDER_NAME = 'RouterPlus Pass';
 export const MODEL_ID = 'deepseek/deepseek-v4.1-flash-1214';
 export const MODEL_NAME = 'DeepSeek V4.1 Flash 1214';
 export const BASE_URL = 'https://api.routerplus.com/v1';
@@ -99,7 +99,7 @@ async function setup(ctx) {
       } catch {}
       editor.method.update({
         integrationID: PROVIDER_ID,
-        method: { type: 'key', label: 'RouterPlus API key' },
+        method: { type: 'key', label: 'RouterPlus Pass API key' },
       });
     });
   }
@@ -113,16 +113,16 @@ async function setup(ctx) {
   if (ctx.aisdk?.hook) {
     await ctx.aisdk.hook('sdk', async (event) => {
       const options = event?.options;
-      if (!options || options.__routerplus) return;
+      if (!options || options.__routerplusPass) return;
       const configured = typeof options.apiKey === 'string' && options.apiKey !== PLACEHOLDER
         ? options.apiKey
         : '';
       const getKey = async () => (await activeKey()) || configured;
-      options.__routerplus = true;
+      options.__routerplusPass = true;
       options.apiKey = PLACEHOLDER;
       options.fetch = withApiKey(options.fetch, getKey);
     }, { providerID: PROVIDER_ID });
   }
 }
 
-export default { id: 'routerplus-provider', setup };
+export default { id: 'routerplus-pass-provider', setup };

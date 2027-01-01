@@ -28,17 +28,17 @@ Unknown window ids are kept as snake_case rows, so new limits RouterPlus adds st
 
 1. In OpenChamber, open **Settings → Extensions**.
 2. Add the extension from this repository, a local folder, or a `.zip`.
-3. Approve both requested grants: the local usage service (the dialog lists the `routerplus` and `routerplus-pass` providers whose credential it may read) and the embedded OpenCode plugin.
+3. Approve both requested grants: the local usage service (the dialog lists the `routerplus-pass` provider whose credential it may read) and the embedded OpenCode plugin.
 4. Open **Settings → Usage**, pick **RouterPlus Pass**, and tick **Show in Work Status** if you want it in the header too.
-5. In **Settings → Providers**, connect **RouterPlus** with your RouterPlus API key (or run `/connect` in OpenCode, choose **Other**, enter `routerplus` and paste the key). Then pick the model `routerplus/deepseek/deepseek-v4.1-flash-1214`.
+5. In **Settings → Providers**, connect **RouterPlus Pass** with your RouterPlus API key (or run `/connect` in OpenCode, choose **Other**, enter `routerplus-pass` and paste the key). Then pick the model `routerplus-pass/deepseek/deepseek-v4.1-flash-1214`.
 
-The embedded plugin registers the OpenCode provider **`routerplus`** with only `deepseek/deepseek-v4.1-flash-1214` (DeepSeek V4.1 Flash 1214). If a manual `routerplus` or `routerplus-pass` provider block is still in `opencode.jsonc`, remove it so only the plugin's provider remains and the key lives in one place. `routerplus-pass` is also listed as a usage credential source, so an existing key stored under that id keeps feeding the card until you move it.
+The embedded plugin registers the OpenCode provider **`routerplus-pass`** with only `deepseek/deepseek-v4.1-flash-1214` (DeepSeek V4.1 Flash 1214). The non-pass `routerplus` provider is left alone, so both services can be configured side by side. If a manual `routerplus-pass` provider block is still in `opencode.jsonc`, remove it so only the plugin's provider remains and the key lives in one place.
 
 The OpenChamber-managed OpenCode loads the plugin automatically; in `restart` or `none` delivery modes use **Add to global config** on the extension's page.
 
 ## How the key reaches both surfaces
 
-There is no second sign-in file to manage. Connect the key once for the `routerplus` provider in OpenCode; the embedded plugin registers the provider's API key method and applies the active key to every model request (a configured `apiKey` on the provider still works as a fallback). The usage service receives the same active credential from OpenChamber on each refresh and sends it as a bearer to RouterPlus. Switching the key in Settings → Providers updates both the model requests and the usage card.
+There is no second sign-in file to manage. Connect the key once for the `routerplus-pass` provider in OpenCode; the embedded plugin registers the provider's API key method and applies the active key to every model request (a configured `apiKey` on the provider still works as a fallback). The usage service receives the same active credential from OpenChamber on each refresh and sends it as a bearer to RouterPlus. Switching the key in Settings → Providers updates both the model requests and the usage card.
 
 ## Where the numbers come from
 
@@ -58,13 +58,13 @@ Each request gives up after 10 seconds. Nothing is written upstream.
 
 ## Embedded OpenCode plugin
 
-`routerplus-opencode-plugin/index.js` is the OpenCode 2 provider for RouterPlus. It registers:
+`routerplus-opencode-plugin/index.js` is the OpenCode 2 provider for RouterPlus Pass. It registers:
 
-- integration `routerplus` with an API key sign-in method,
-- provider `routerplus` (package `aisdk:@ai-sdk/openai-compatible@2.0.41`, base URL `https://api.routerplus.com/v1`),
+- integration `routerplus-pass` with an API key sign-in method,
+- provider `routerplus-pass` named **RouterPlus Pass** (package `aisdk:@ai-sdk/openai-compatible@2.0.41`, base URL `https://api.routerplus.com/v1`),
 - the single model `deepseek/deepseek-v4.1-flash-1214` named **DeepSeek V4.1 Flash 1214**: text and image input, context 1,048,576 and output 393,216 tokens, thinking levels `none`, `low`, `high`, `max`, and the peak Pass price ($0.30 input, $0.006 cached input, $1.20 output per 1M tokens).
 
-`routerplus.svg` is a monochrome `currentColor` version of the Router+ favicon from `https://app.routerplus.com/favicon.svg`, used as the extension icon and the provider logo for `routerplus` and `routerplus-pass`.
+`routerplus.svg` is a monochrome `currentColor` version of the Router+ favicon from `https://app.routerplus.com/favicon.svg`, used as the extension icon and the provider logo for `routerplus-pass`.
 
 ## Development
 

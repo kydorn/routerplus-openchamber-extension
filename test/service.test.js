@@ -199,26 +199,20 @@ describe('quota service over HTTP', () => {
     reply = { status: 200, body: passUsage };
     const before = upstream.requests.length;
     await withService(async ({ read }) => {
-      const result = await readResult(read, { routerplus: { type: 'api', key: 'tm_vk_pass' } });
+      const result = await readResult(read, { 'routerplus-pass': { type: 'api', key: 'tm_vk_pass' } });
       expect(result).toMatchObject({ ok: true, configured: true, planLabel: 'RouterPlus Pass' });
       expect(result.usage.windows.monthly.usedPercent).toBe(38);
       expect(result.usage.windows.credit.usedPercent).toBe(50);
 
       const oauth = await readResult(read, {
-        routerplus: { type: 'oauth', access: 'oauth-access', refresh: 'r', expires: Date.now() + 60_000 },
+        'routerplus-pass': { type: 'oauth', access: 'oauth-access', refresh: 'r', expires: Date.now() + 60_000 },
       });
       expect(oauth.ok).toBe(true);
-
-      const legacyProvider = await readResult(read, {
-        'routerplus-pass': { type: 'api', key: 'tm_vk_legacy' },
-      });
-      expect(legacyProvider.ok).toBe(true);
     });
     const calls = upstream.requests.slice(before);
     expect(calls.map((entry) => entry.authorization)).toEqual([
       'Bearer tm_vk_pass',
       'Bearer oauth-access',
-      'Bearer tm_vk_legacy',
     ]);
     expect(calls.every((entry) => entry.method === 'GET' && entry.url === '/v1/usage/t3code')).toBe(true);
   });
@@ -231,7 +225,7 @@ describe('quota service over HTTP', () => {
         error: 'Not configured',
         usage: null,
       });
-      expect(await readResult(read, { routerplus: { type: 'api', key: '  ' } })).toMatchObject({
+      expect(await readResult(read, { 'routerplus-pass': { type: 'api', key: '  ' } })).toMatchObject({
         ok: false,
         configured: true,
         usage: null,
@@ -241,7 +235,7 @@ describe('quota service over HTTP', () => {
 
   test('RouterPlus refusals, server errors and non-JSON answers reach the card as errors', async () => {
     await withService(async ({ read }) => {
-      const credentials = { routerplus: { type: 'api', key: 'tm_vk_test' } };
+      const credentials = { 'routerplus-pass': { type: 'api', key: 'tm_vk_test' } };
 
       reply = { status: 401, body: { error: { message: 'Invalid API key' } } };
       expect(await readResult(read, credentials)).toMatchObject({
@@ -313,7 +307,7 @@ describe('quota service over HTTP', () => {
         body: '{',
       });
       expect(badJson.status).toBe(400);
-      const badCredentials = await read({ routerplus: 'not-an-object' });
+      const badCredentials = await read({ 'routerplus-pass': 'not-an-object' });
       expect(badCredentials.status).toBe(400);
     });
   });
@@ -336,10 +330,9 @@ describe('extension manifest', () => {
       runtime: 'host',
       provides: ['quota'],
     });
-    expect(parsed.manifest.contributes.quota).toEqual({ providers: ['routerplus', 'routerplus-pass'] });
+    expect(parsed.manifest.contributes.quota).toEqual({ providers: ['routerplus-pass'] });
     expect(parsed.manifest.contributes.opencodePlugin).toBe('routerplus-opencode-plugin');
     expect(parsed.manifest.contributes.providerLogos).toEqual({
-      routerplus: 'routerplus.svg',
       'routerplus-pass': 'routerplus.svg',
     });
     expect(parseManifestJson(manifestText, { hostVersion: '2.7.0' })).toMatchObject({

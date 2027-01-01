@@ -39,13 +39,11 @@
       },
       "quota": {
         "providers": [
-          "routerplus",
           "routerplus-pass"
         ]
       },
       "opencodePlugin": "routerplus-opencode-plugin",
       "providerLogos": {
-        "routerplus": "routerplus.svg",
         "routerplus-pass": "routerplus.svg"
       }
     }

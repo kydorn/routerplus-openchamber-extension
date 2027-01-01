@@ -50,7 +50,7 @@ const headerOf = (headers, name) => new Headers(headers).get(name);
 
 describe('embedded OpenCode plugin', () => {
   test('exposes the OpenCode 2 { id, setup } entry', () => {
-    expect(plugin.id).toBe('routerplus-provider');
+    expect(plugin.id).toBe('routerplus-pass-provider');
     expect(typeof plugin.setup).toBe('function');
   });
 
@@ -60,7 +60,7 @@ describe('embedded OpenCode plugin', () => {
 
     expect(fake.integrations.get(PROVIDER_ID)).toEqual({ id: PROVIDER_ID, name: PROVIDER_NAME });
     expect(fake.methods).toEqual([
-      { integrationID: PROVIDER_ID, method: { type: 'key', label: 'RouterPlus API key' } },
+      { integrationID: PROVIDER_ID, method: { type: 'key', label: 'RouterPlus Pass API key' } },
     ]);
 
     expect(fake.addedProviders).toHaveLength(1);

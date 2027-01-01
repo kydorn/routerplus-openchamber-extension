@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 const QUOTA_PATH = '/quota';
 const DEFAULT_API_BASE = 'https://api.routerplus.com';
 const USAGE_PATH = '/v1/usage/t3code';
-const PROVIDER_IDS = ['routerplus', 'routerplus-pass'];
+const PROVIDER_IDS = ['routerplus-pass'];
 const ERROR_MAX = 2000;
 const LABEL_MAX = 128;
 const NAME_MAX = 128;
@@ -139,7 +139,7 @@ export async function readUsage(credential, {
   if (!response.ok) {
     const detail = await errorDetail(response);
     if (response.status === 401 || response.status === 403) {
-      return failure(true, `RouterPlus refused the API key${detail}. Use a valid RouterPlus API key for the routerplus provider.`);
+      return failure(true, `RouterPlus refused the API key${detail}. Use a valid RouterPlus API key for the routerplus-pass provider.`);
     }
     return failure(true, `RouterPlus answered ${response.status}${detail}.`);
   }
