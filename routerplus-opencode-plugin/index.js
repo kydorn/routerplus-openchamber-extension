@@ -19,6 +19,10 @@ const providerInfo = () => ({
   settings: { baseURL: BASE_URL },
 });
 
+const THINKING_LEVELS = ['none', 'low', 'high', 'max'];
+
+// RouterPlus Pass counts usage at DeepSeek's peak list price every hour:
+// $0.30 input, $0.006 cached input and $1.20 output per 1M tokens.
 const modelInfo = () => ({
   id: MODEL_ID,
   modelID: MODEL_ID,
@@ -29,9 +33,12 @@ const modelInfo = () => ({
     input: ['text', 'image'],
     output: ['text'],
   },
-  variants: [],
+  variants: THINKING_LEVELS.map((level) => ({
+    id: level,
+    settings: { reasoningEffort: level },
+  })),
   time: { released: Date.parse('2026-12-14') || 0 },
-  cost: [{ input: 0, output: 0, cache: { read: 0, write: 0 } }],
+  cost: [{ input: 0.3, output: 1.2, cache: { read: 0.006, write: 0 } }],
   status: 'active',
   enabled: true,
   limit: { context: 1048576, output: 393216 },

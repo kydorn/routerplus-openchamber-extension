@@ -83,6 +83,13 @@ describe('embedded OpenCode plugin', () => {
       enabled: true,
       limit: { context: 1048576, output: 393216 },
       capabilities: { tools: true, input: ['text', 'image'], output: ['text'] },
+      cost: [{ input: 0.3, output: 1.2, cache: { read: 0.006, write: 0 } }],
+      variants: [
+        { id: 'none', settings: { reasoningEffort: 'none' } },
+        { id: 'low', settings: { reasoningEffort: 'low' } },
+        { id: 'high', settings: { reasoningEffort: 'high' } },
+        { id: 'max', settings: { reasoningEffort: 'max' } },
+      ],
     });
 
     expect(fake.hooks).toHaveLength(1);

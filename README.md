@@ -62,7 +62,7 @@ Each request gives up after 10 seconds. Nothing is written upstream.
 
 - integration `routerplus` with an API key sign-in method,
 - provider `routerplus` (package `aisdk:@ai-sdk/openai-compatible@2.0.41`, base URL `https://api.routerplus.com/v1`),
-- the single model `deepseek/deepseek-v4.1-flash-1214` named **DeepSeek V4.1 Flash 1214** (context 1,048,576, output 393,216; text and image input).
+- the single model `deepseek/deepseek-v4.1-flash-1214` named **DeepSeek V4.1 Flash 1214**: text and image input, context 1,048,576 and output 393,216 tokens, thinking levels `none`, `low`, `high`, `max`, and the peak Pass price ($0.30 input, $0.006 cached input, $1.20 output per 1M tokens).
 
 `routerplus.svg` is a monochrome `currentColor` version of the Router+ favicon from `https://app.routerplus.com/favicon.svg`, used as the extension icon and the provider logo for `routerplus` and `routerplus-pass`.
 
