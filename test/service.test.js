@@ -56,9 +56,9 @@ describe('RouterPlus Pass usage mapping', () => {
   test('maps the pass allowance and the reported limits into usage.read windows', () => {
     const result = toQuotaUsage(passUsage, { now: Date.parse('2027-01-01T12:00:00.000Z') });
     expect(result.planLabel).toBe('RouterPlus Pass');
-    expect(Object.keys(result.usage.windows)).toEqual(['monthly', 'pass_first_day', 'key_limit', 'credit']);
+    expect(Object.keys(result.usage.windows)).toEqual(['monthly', 'First day limit', 'key_limit', 'credit']);
     expect(result.usage.windows.monthly).toEqual({ usedPercent: 38, resetAt: Date.parse(RESET_MONTH) });
-    expect(result.usage.windows.pass_first_day).toEqual({ usedPercent: 50, resetAt: Date.parse(RESET_WINDOW) });
+    expect(result.usage.windows['First day limit']).toEqual({ usedPercent: 50, resetAt: Date.parse(RESET_WINDOW) });
     expect(result.usage.windows.key_limit).toEqual({ usedPercent: 42, resetAt: Date.parse(RESET_WINDOW) });
     expect(result.usage.windows.credit).toEqual({ usedPercent: 50 });
     expect(schemas.data['usage.read'].parse(result)).toEqual(result);
@@ -69,7 +69,7 @@ describe('RouterPlus Pass usage mapping', () => {
     expect(Object.keys(expired.usage.windows)).toEqual(['monthly', 'key_limit', 'credit']);
 
     const stillOpen = toQuotaUsage(passUsage, { now: Date.parse('2027-01-01T17:59:59.000Z') });
-    expect(Object.keys(stillOpen.usage.windows)).toEqual(['monthly', 'pass_first_day', 'key_limit', 'credit']);
+    expect(Object.keys(stillOpen.usage.windows)).toEqual(['monthly', 'First day limit', 'key_limit', 'credit']);
 
     const onlyExpired = toQuotaUsage({
       accounts: [{ windows: [{ id: 'pass-first-day', usedPercent: 20, resetsAt: RESET_WINDOW }] }],
@@ -90,11 +90,25 @@ describe('RouterPlus Pass usage mapping', () => {
     });
     expect(result.ok).toBe(true);
     expect(result.planLabel).toBe('RouterPlus');
-    expect(result.usage.windows.key_monthly_cap).toEqual({ usedPercent: 12.5, resetAt: Date.parse(RESET_MONTH) });
+    expect(result.usage.windows['Key monthly cap']).toEqual({ usedPercent: 12.5, resetAt: Date.parse(RESET_MONTH) });
     expect(result.usage.windows.org_monthly_cap).toEqual({ usedPercent: 100, resetAt: Date.parse(RESET_MONTH) });
     expect(result.usage.windows.guardrail_budget).toEqual({ usedPercent: 0 });
     expect(result.usage.windows.mystery_limit).toEqual({ usedPercent: null, valueLabel: 'New limit' });
     expect(schemas.data['usage.read'].parse(result)).toEqual(result);
+  });
+
+  test('keeps the pass month and the per-key monthly cap as separate rows', () => {
+    const result = toQuotaUsage({
+      accounts: [{
+        windows: [
+          { id: 'pass', usedPercent: 38, resetsAt: RESET_MONTH },
+          { id: 'key-monthly-cap', usedPercent: 80, resetsAt: RESET_MONTH },
+        ],
+      }],
+    });
+    expect(result.usage.windows.monthly).toEqual({ usedPercent: 38, resetAt: Date.parse(RESET_MONTH) });
+    expect(result.usage.windows['Key monthly cap']).toEqual({ usedPercent: 80, resetAt: Date.parse(RESET_MONTH) });
+    expect(result.planLabel).toBe('RouterPlus Pass');
   });
 
   test('duplicate window ids keep the first row and unusable rows are dropped', () => {

@@ -36,9 +36,9 @@ const failure = (configured, error) => ({
 // snake_case key for anything new.
 const WINDOW_KEYS = {
   pass: 'monthly',
-  'pass-first-day': 'pass_first_day',
+  'pass-first-day': 'First day limit',
   'key-limit': 'key_limit',
-  'key-monthly-cap': 'key_monthly_cap',
+  'key-monthly-cap': 'Key monthly cap',
   'org-monthly-cap': 'org_monthly_cap',
   credit: 'credit',
 };
