@@ -11,6 +11,14 @@
     "routerplus",
     "usage"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kydorn/routerplus-openchamber-extension.git"
+  },
+  "homepage": "https://github.com/kydorn/routerplus-openchamber-extension#readme",
+  "bugs": {
+    "url": "https://github.com/kydorn/routerplus-openchamber-extension/issues"
+  },
   "type": "module",
   "scripts": {
     "test": "bun test",

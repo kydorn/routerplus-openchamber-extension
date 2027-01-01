@@ -27,7 +27,11 @@ Unknown window ids are kept as snake_case rows, so new limits RouterPlus adds st
 ## Install
 
 1. In OpenChamber, open **Settings → Extensions**.
-2. Add the extension from this repository, a local folder, or a `.zip`.
+2. Add the extension from this repository, a local folder, or a `.zip`:
+
+   ```text
+   https://github.com/kydorn/routerplus-openchamber-extension
+   ```
 3. Approve both requested grants: the local usage service (the dialog lists the `routerplus-pass` provider whose credential it may read) and the embedded OpenCode plugin.
 4. Open **Settings → Usage**, pick **RouterPlus Pass**, and tick **Show in Work Status** if you want it in the header too.
 5. In **Settings → Providers**, connect **RouterPlus Pass** with your RouterPlus API key (or run `/connect` in OpenCode, choose **Other**, enter `routerplus-pass` and paste the key). Then pick the model `routerplus-pass/deepseek/deepseek-v4.1-flash-1214`.
