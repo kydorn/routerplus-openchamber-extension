@@ -54,7 +54,7 @@ const json = (res, status, body) => {
 
 describe('RouterPlus Pass usage mapping', () => {
   test('maps the pass allowance and the reported limits into usage.read windows', () => {
-    const result = toQuotaUsage(passUsage);
+    const result = toQuotaUsage(passUsage, { now: Date.parse('2027-01-01T12:00:00.000Z') });
     expect(result.planLabel).toBe('RouterPlus Pass');
     expect(Object.keys(result.usage.windows)).toEqual(['monthly', 'pass_first_day', 'key_limit', 'credit']);
     expect(result.usage.windows.monthly).toEqual({ usedPercent: 38, resetAt: Date.parse(RESET_MONTH) });
@@ -62,6 +62,19 @@ describe('RouterPlus Pass usage mapping', () => {
     expect(result.usage.windows.key_limit).toEqual({ usedPercent: 42, resetAt: Date.parse(RESET_WINDOW) });
     expect(result.usage.windows.credit).toEqual({ usedPercent: 50 });
     expect(schemas.data['usage.read'].parse(result)).toEqual(result);
+  });
+
+  test('drops the first-day cap once its reset time has passed', () => {
+    const expired = toQuotaUsage(passUsage, { now: Date.parse('2027-01-01T18:00:00.000Z') });
+    expect(Object.keys(expired.usage.windows)).toEqual(['monthly', 'key_limit', 'credit']);
+
+    const stillOpen = toQuotaUsage(passUsage, { now: Date.parse('2027-01-01T17:59:59.000Z') });
+    expect(Object.keys(stillOpen.usage.windows)).toEqual(['monthly', 'pass_first_day', 'key_limit', 'credit']);
+
+    const onlyExpired = toQuotaUsage({
+      accounts: [{ windows: [{ id: 'pass-first-day', usedPercent: 20, resetsAt: RESET_WINDOW }] }],
+    }, { now: Date.parse('2027-01-02T00:00:00.000Z') });
+    expect(onlyExpired).toMatchObject({ ok: false, configured: true, usage: null });
   });
 
   test('keeps spend caps and unknown window ids as readable rows, clamping percentages', () => {

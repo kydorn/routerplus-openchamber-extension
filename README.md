@@ -11,7 +11,7 @@ The local service reads the same quota source RouterPlus provides for T3 Code (`
 | OpenChamber row | RouterPlus window id | Notes |
 | --- | --- | --- |
 | Monthly | `pass` | The month's RouterPlus Pass allowance as `usedPercent`, with its `resetsAt` renewal time. |
-| Pass First Day | `pass-first-day` | The part of a new pass that is open in its first 24 hours, when RouterPlus reports it. |
+| Pass First Day | `pass-first-day` | The part of a new pass that is open in its first 24 hours, shown only while its reset time is still in the future. |
 | Key Limit | `key-limit` | The key's own spend limit. |
 | Key Monthly Cap | `key-monthly-cap` | The key's monthly spend cap. |
 | Org Monthly Cap | `org-monthly-cap` | The organization's monthly spend cap. |

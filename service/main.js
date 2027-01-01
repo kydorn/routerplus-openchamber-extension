@@ -50,7 +50,7 @@ const windowKey = (id) => {
 };
 
 /** Map the RouterPlus Pass quota answer into OpenChamber's usage.read result. */
-export function toQuotaUsage(payload) {
+export function toQuotaUsage(payload, { now = Date.now() } = {}) {
   if (!isRecord(payload)) return failure(true, 'RouterPlus answered with an unexpected shape.');
 
   const accounts = Array.isArray(payload.accounts) ? payload.accounts.filter(isRecord) : [];
@@ -69,8 +69,12 @@ export function toQuotaUsage(payload) {
     const label = text(row.label);
     if (usedPercent === null && label === null) continue;
 
-    const entry = { usedPercent };
     const resetAt = timestamp(row.resetsAt);
+    // The first-day cap only applies for the first 24 hours of a pass. Hide
+    // it once its reset time has passed, even if RouterPlus still lists it.
+    if (id === 'pass-first-day' && resetAt !== null && resetAt <= now) continue;
+
+    const entry = { usedPercent };
     if (resetAt !== null) entry.resetAt = resetAt;
     if (usedPercent === null) entry.valueLabel = (label ?? '').slice(0, LABEL_MAX);
     windows[key] = entry;
