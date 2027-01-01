@@ -1,0 +1,53 @@
+{
+  "name": "routerplus-openchamber-extension",
+  "version": "1.0.0",
+  "description": "OpenChamber extension: RouterPlus Pass usage provider and embedded OpenCode provider plugin",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "openchamber",
+    "openchamber-extension",
+    "opencode",
+    "routerplus",
+    "usage"
+  ],
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "check": "openchamber-guest-check ."
+  },
+  "devDependencies": {
+    "@openchamber/sdk": "^2.12.0"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.7.1"
+    },
+    "contributes": {
+      "panel": {
+        "id": "routerplus-pass",
+        "name": "RouterPlus Pass",
+        "icon": "routerplus.svg"
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "quota"
+        ]
+      },
+      "quota": {
+        "providers": [
+          "routerplus",
+          "routerplus-pass"
+        ]
+      },
+      "opencodePlugin": "routerplus-opencode-plugin",
+      "providerLogos": {
+        "routerplus": "routerplus.svg",
+        "routerplus-pass": "routerplus.svg"
+      }
+    }
+  }
+}
